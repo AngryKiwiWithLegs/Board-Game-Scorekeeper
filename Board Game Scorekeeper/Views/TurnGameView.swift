@@ -100,71 +100,75 @@ struct PointsSheet: View {
     private var turnTotal: Int { points + (usedAllTiles ? Game.allTilesBonus : 0) }
 
     var body: some View {
-        VStack(spacing: 14) {
-            HStack {
-                PlayerDot(player: player)
-                Text(player.name).font(.headline).lineLimit(1)
-                Spacer()
-                Button("Cancel") { dismiss() }
-            }
-
-            Text(turnTotal, format: .number)
-                .font(.system(size: 52, weight: .bold, design: .rounded))
-                .monospacedDigit()
-                .lineLimit(1)
-                .minimumScaleFactor(0.5)
-                .frame(maxWidth: .infinity)
-                .accessibilityIdentifier("entry")
-
-            if game.kind == .wordTiles {
-                Toggle("Used all seven tiles, +50", isOn: $usedAllTiles)
-                    .accessibilityIdentifier("allTiles")
-            }
-
-            Grid(horizontalSpacing: 10, verticalSpacing: 10) {
-                ForEach([[1, 2, 3], [4, 5, 6], [7, 8, 9]], id: \.self) { numbers in
-                    GridRow { ForEach(numbers, id: \.self) { digitKey($0) } }
+        ScrollView {
+            VStack(spacing: 14) {
+                HStack {
+                    PlayerDot(player: player)
+                    Text(player.name).font(.headline).lineLimit(1)
+                    Spacer()
+                    Button("Cancel") { dismiss() }
                 }
-                GridRow {
-                    if game.kind == .custom {
-                        key(id: "sign", action: { isNegative.toggle() }) {
-                            Image(systemName: "plus.forwardslash.minus")
+
+                Text(turnTotal, format: .number)
+                    .font(.system(size: 52, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+                    .frame(maxWidth: .infinity)
+                    .accessibilityIdentifier("entry")
+
+                if game.kind == .wordTiles {
+                    Toggle("Used all seven tiles, +50", isOn: $usedAllTiles)
+                        .accessibilityIdentifier("allTiles")
+                }
+
+                Grid(horizontalSpacing: 10, verticalSpacing: 10) {
+                    ForEach([[1, 2, 3], [4, 5, 6], [7, 8, 9]], id: \.self) { numbers in
+                        GridRow { ForEach(numbers, id: \.self) { digitKey($0) } }
+                    }
+                    GridRow {
+                        if game.kind == .custom {
+                            key(id: "sign", action: { isNegative.toggle() }) {
+                                Image(systemName: "plus.forwardslash.minus")
+                            }
+                            .accessibilityLabel(Text("Plus or minus"))
+                        } else {
+                            Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
                         }
-                        .accessibilityLabel(Text("Plus or minus"))
-                    } else {
-                        Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
+                        digitKey(0)
+                        key(id: "delete", action: { _ = digits.popLast() }) {
+                            Image(systemName: "delete.left")
+                        }
+                        .accessibilityLabel(Text("Delete digit"))
                     }
-                    digitKey(0)
-                    key(id: "delete", action: { _ = digits.popLast() }) {
-                        Image(systemName: "delete.left")
+                }
+
+                HStack(spacing: 10) {
+                    Button {
+                        save(points: 0, usedAllTiles: false)
+                    } label: {
+                        Text("Pass, 0 points").frame(maxWidth: .infinity)
                     }
-                    .accessibilityLabel(Text("Delete digit"))
-                }
-            }
+                    .buttonStyle(.bordered)
+                    .accessibilityIdentifier("pass")
 
-            HStack(spacing: 10) {
-                Button {
-                    save(points: 0, usedAllTiles: false)
-                } label: {
-                    Text("Pass, 0 points").frame(maxWidth: .infinity)
+                    Button {
+                        save(points: points, usedAllTiles: usedAllTiles)
+                    } label: {
+                        Text("Save").frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(game.kind.tint)
+                    .disabled(digits.isEmpty)
+                    .accessibilityIdentifier("save")
                 }
-                .buttonStyle(.bordered)
-                .accessibilityIdentifier("pass")
-
-                Button {
-                    save(points: points, usedAllTiles: usedAllTiles)
-                } label: {
-                    Text("Save").frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.borderedProminent)
-                .tint(game.kind.tint)
-                .disabled(digits.isEmpty)
-                .accessibilityIdentifier("save")
+                .controlSize(.large)
             }
-            .controlSize(.large)
+            .padding(20)
+            .frame(maxWidth: 480)
+            .frame(maxWidth: .infinity)
         }
-        .padding(20)
-        .frame(maxWidth: 480)
+        .scrollBounceBehavior(.basedOnSize)
         .presentationDetents([.height(game.kind == .wordTiles ? 540 : 495), .large])
         .onAppear(perform: loadRecord)
     }

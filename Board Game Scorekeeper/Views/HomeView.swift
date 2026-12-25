@@ -31,7 +31,6 @@ struct HomeView: View {
                     Section("Finished") { rows(store.finished) }
                 }
             }
-            .readableList()
             .navigationTitle("Scorekeeper")
             .navigationDestination(for: UUID.self) { id in
                 GameScreen(gameID: id, path: $path)

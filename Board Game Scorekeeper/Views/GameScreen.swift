@@ -89,34 +89,43 @@ struct Scoreboard: View {
         let leaders = game.leaders
         let next = game.nextPlayer
         ForEach(game.players) { player in
-            Button { onTap?(player) } label: {
-                HStack(spacing: 12) {
-                    PlayerDot(player: player, isLeading: leaders.contains(player.id))
-                    Text(player.name)
-                        .font(.body.weight(next == player ? .semibold : .regular))
-                        .lineLimit(1)
-                    if next == player {
-                        Text("Next")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 3)
-                            .background(player.color, in: .capsule)
+            Group {
+                if let onTap {
+                    Button { onTap(player) } label: {
+                        row(player, isNext: next == player, isLeading: leaders.contains(player.id))
                     }
-                    Spacer()
-                    Text(game.total(for: player.id), format: .number)
-                        .font(.title2.weight(.bold))
-                        .monospacedDigit()
-                        .contentTransition(.numericText())
+                    .buttonStyle(.plain)
+                } else {
+                    row(player, isNext: next == player, isLeading: leaders.contains(player.id))
                 }
-                .contentShape(.rect)
             }
-            .buttonStyle(.plain)
-            .disabled(onTap == nil)
             .listRowBackground(next == player ? player.color.opacity(0.16) : Color(.secondarySystemGroupedBackground))
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("score-\(player.name)")
         }
         .animation(.default, value: game.records)
+    }
+
+    private func row(_ player: Player, isNext: Bool, isLeading: Bool) -> some View {
+        HStack(spacing: 12) {
+            PlayerDot(player: player, isLeading: isLeading)
+            Text(player.name)
+                .font(.body.weight(isNext ? .semibold : .regular))
+                .lineLimit(1)
+            if isNext {
+                Text("Next")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(player.color, in: .capsule)
+            }
+            Spacer()
+            Text(game.total(for: player.id), format: .number)
+                .font(.title2.weight(.bold))
+                .monospacedDigit()
+                .contentTransition(.numericText())
+        }
+        .contentShape(.rect)
     }
 }

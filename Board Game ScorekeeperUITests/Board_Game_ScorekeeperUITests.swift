@@ -61,6 +61,7 @@ final class Board_Game_ScorekeeperUITests: XCTestCase {
 
         tap("score-小美")
         tap("box-fullHouse")
+        sleep(1)
         shot("dice-correct")
         tap("value-0")
         expect("score-小美", "0")
@@ -101,7 +102,11 @@ final class Board_Game_ScorekeeperUITests: XCTestCase {
         tap("key-3")
         tap("key-sign")
         shot("custom-keypad")
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(1)
+        shot("custom-landscape")
         tap("save")
+        XCUIDevice.shared.orientation = .portrait
         tap("mainButton")
         tap("key-3")
         tap("key-sign")
@@ -121,9 +126,10 @@ final class Board_Game_ScorekeeperUITests: XCTestCase {
 
     @MainActor
     private func launch(language: String, dark: Bool) {
-        XCUIDevice.shared.appearance = dark ? .dark : .light
+        XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
         app.launchArguments = ["-resetGames", "-AppleLanguages", "(\(language))"]
+        if dark { app.launchArguments.append("-darkMode") }
         app.launch()
     }
 

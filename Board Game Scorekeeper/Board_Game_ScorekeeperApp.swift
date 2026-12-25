@@ -18,6 +18,15 @@ struct Board_Game_ScorekeeperApp: App {
         WindowGroup {
             HomeView()
                 .environment(store)
+                .preferredColorScheme(forcedColorScheme)
         }
+    }
+
+    /// UI tests ask for dark mode; otherwise the app follows the device.
+    private var forcedColorScheme: ColorScheme? {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-darkMode") { return .dark }
+        #endif
+        return nil
     }
 }

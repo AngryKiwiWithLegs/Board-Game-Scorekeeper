@@ -128,7 +128,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "全出奖励、剩余字母自动结算"
+            "value": "奖励和剩余自动结算"
           }
         }
       }
@@ -315,7 +315,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "点入骰子，每格得分马上看到"
+            "value": "点入骰子，得分全列出"
           }
         }
       }
