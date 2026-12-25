@@ -255,7 +255,7 @@ struct BoxSheet: View {
                         .accessibilityIdentifier("emptyBox")
                 }
             }
-            .navigationTitle(Text(verbatim: "\(player.name) · \(box.name.string(in: locale))"))
+            .navigationTitle(Text(verbatim: "\(player.name) · \(locale.text(box.name))"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

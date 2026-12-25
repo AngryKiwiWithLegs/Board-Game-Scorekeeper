@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @Environment(GameStore.self) private var store
     @AppStorage(Settings.language) private var language = AppLanguage.system
     @AppStorage(Settings.appearance) private var appearance = Appearance.system
@@ -56,7 +57,7 @@ struct SettingsView: View {
                     .accessibilityIdentifier("about")
                 }
             }
-            .navigationTitle("Settings")
+            .navigationTitle(locale.text("Settings"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -64,11 +65,11 @@ struct SettingsView: View {
                         .accessibilityIdentifier("done")
                 }
             }
-            .alert("Delete all games?", isPresented: $askToDelete) {
-                Button("Delete", role: .destructive) { store.deleteAll() }
-                Button("Cancel", role: .cancel) {}
+            .alert(locale.text("Delete all games?"), isPresented: $askToDelete) {
+                Button(locale.text("Delete"), role: .destructive) { store.deleteAll() }
+                Button(locale.text("Cancel"), role: .cancel) {}
             } message: {
-                Text("Ongoing and finished games are removed. This can't be undone.")
+                Text(verbatim: locale.text("Ongoing and finished games are removed. This can't be undone."))
             }
         }
     }
@@ -76,6 +77,8 @@ struct SettingsView: View {
 
 /// How the app reads the rules, so the table can settle an argument on the spot.
 struct RulesView: View {
+    @Environment(\.locale) private var locale
+
     var body: some View {
         List {
             Section {
@@ -107,12 +110,14 @@ struct RulesView: View {
                 Text("Players with the same total share the place.")
             }
         }
-        .navigationTitle("Scoring Rules")
+        .navigationTitle(locale.text("Scoring Rules"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }
 
 struct AboutView: View {
+    @Environment(\.locale) private var locale
+
     var body: some View {
         List {
             Section {
@@ -152,7 +157,7 @@ struct AboutView: View {
                 Text("An independent app, not affiliated with the makers of any board game.")
             }
         }
-        .navigationTitle("About")
+        .navigationTitle(locale.text("About"))
         .navigationBarTitleDisplayMode(.inline)
     }
 }

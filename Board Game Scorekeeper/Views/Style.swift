@@ -40,7 +40,7 @@ extension GameKind {
 
 extension Game {
     func title(in locale: Locale) -> String {
-        kind == .custom ? customName : kind.name.string(in: locale)
+        kind == .custom ? customName : locale.text(kind.name)
     }
 }
 

@@ -40,11 +40,14 @@ enum Appearance: String, CaseIterable, Identifiable {
     }
 }
 
-extension LocalizedStringResource {
-    /// The text in the language chosen in the app, for places that need a plain `String`.
-    func string(in locale: Locale) -> String {
-        var copy = self
-        copy.locale = locale
+extension Locale {
+    /// A text in the language chosen in the app.
+    ///
+    /// `Text` follows the environment's locale by itself. Titles, alerts, dialogs and swipe
+    /// buttons are drawn by UIKit, which would use the device language, so they take this instead.
+    func text(_ resource: LocalizedStringResource) -> String {
+        var copy = resource
+        copy.locale = self
         return String(localized: copy)
     }
 }

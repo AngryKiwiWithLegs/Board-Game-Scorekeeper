@@ -22,7 +22,7 @@ struct SetupView: View {
             Form {
                 if kind == .custom {
                     Section("Game") {
-                        TextField("Game name", text: $gameName)
+                        TextField(locale.text("Game name"), text: $gameName)
                             .accessibilityIdentifier("gameName")
                         Picker("Who wins", selection: $lowestWins) {
                             Text("Highest score").tag(false)
@@ -71,7 +71,7 @@ struct SetupView: View {
                     Text("Seat them in turn order. Touch and hold a player to move them.")
                 }
             }
-            .navigationTitle(Text(kind.name))
+            .navigationTitle(locale.text(kind.name))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -90,7 +90,7 @@ struct SetupView: View {
     }
 
     private func placeholder(for seat: Seat) -> String {
-        LocalizedStringResource("Player \(index(of: seat) + 1)").string(in: locale)
+        locale.text("Player \(index(of: seat) + 1)")
     }
 
     private func addSeat() {
@@ -114,7 +114,7 @@ struct SetupView: View {
         let title = gameName.trimmingCharacters(in: .whitespacesAndNewlines)
         onStart(Game(
             kind: kind,
-            customName: title.isEmpty ? LocalizedStringResource("Custom Game").string(in: locale) : title,
+            customName: title.isEmpty ? locale.text("Custom Game") : title,
             lowestWins: kind == .custom && lowestWins,
             players: players
         ))

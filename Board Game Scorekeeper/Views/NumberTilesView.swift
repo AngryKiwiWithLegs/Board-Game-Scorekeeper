@@ -4,6 +4,7 @@ struct NumberTilesView: View {
     let game: Game
     let change: ((inout Game) -> Void) -> Void
 
+    @Environment(\.locale) private var locale
     @State private var addingRound = false
     @State private var editing: Record?
 
@@ -17,7 +18,7 @@ struct NumberTilesView: View {
                         Button { editing = record } label: { summary(round) }
                             .buttonStyle(.plain)
                             .swipeActions {
-                                Button("Delete", role: .destructive) { change { $0.remove(record.id) } }
+                                Button(locale.text("Delete"), role: .destructive) { change { $0.remove(record.id) } }
                             }
                     }
                 }
@@ -76,6 +77,7 @@ struct RoundSheet: View {
     }
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @State private var ending: Ending?
     @State private var racks: [UUID: String] = [:]
     @State private var tieWinner: UUID?
@@ -107,7 +109,7 @@ struct RoundSheet: View {
                 if tied.count > 1 {
                     Section("Level on the lowest hand. Who wins the round?") {
                         Picker("Winner", selection: $tieWinner) {
-                            Text("Choose").tag(UUID?.none)
+                            Text(verbatim: locale.text("Choose")).tag(UUID?.none)
                             ForEach(tied) { Text($0.name).tag(Optional($0.id)) }
                         }
                     }
@@ -127,7 +129,7 @@ struct RoundSheet: View {
                     }
                 }
             }
-            .navigationTitle("Score the Round")
+            .navigationTitle(locale.text("Score the Round"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -254,6 +256,7 @@ struct WordEndingSheet: View {
     let onFinish: (WordTilesEnding) -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @State private var wentOut: UUID?
     @State private var letters: [UUID: String] = [:]
 
@@ -262,7 +265,7 @@ struct WordEndingSheet: View {
             Form {
                 Section {
                     Picker("Used all their letters", selection: $wentOut) {
-                        Text("Nobody").tag(UUID?.none)
+                        Text(verbatim: locale.text("Nobody")).tag(UUID?.none)
                         ForEach(players) { Text($0.name).tag(Optional($0.id)) }
                     }
                     .accessibilityIdentifier("wentOut")
@@ -277,7 +280,7 @@ struct WordEndingSheet: View {
                     footer: "Add up the values on the letters. Leave it empty if nothing is left."
                 )
             }
-            .navigationTitle("Finish Game")
+            .navigationTitle(locale.text("Finish Game"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

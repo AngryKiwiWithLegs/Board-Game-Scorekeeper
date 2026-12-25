@@ -24,8 +24,8 @@ struct GameScreen: View {
                     UIApplication.shared.isIdleTimerDisabled = stayOn
                 }
                 .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
-                .confirmationDialog("Finish this game?", isPresented: $askToFinish, titleVisibility: .visible) {
-                    Button("Finish Game") { finish(ending: nil) }
+                .confirmationDialog(locale.text("Finish this game?"), isPresented: $askToFinish, titleVisibility: .visible) {
+                    Button(locale.text("Finish Game")) { finish(ending: nil) }
                 }
                 .sheet(isPresented: $enterLeftovers) {
                     WordEndingSheet(players: game.players) { finish(ending: $0) }
