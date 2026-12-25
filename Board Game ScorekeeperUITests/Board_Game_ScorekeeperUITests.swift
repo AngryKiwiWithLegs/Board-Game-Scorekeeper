@@ -196,13 +196,14 @@ final class Board_Game_ScorekeeperUITests: XCTestCase {
     }
 
     /// The element's label holds this exact word, such as "Ann, Next, 30" holding "30".
+    /// The wait outlasts the confetti: labels can't be read reliably while it is falling.
     @MainActor
     private func expect(_ identifier: String, _ text: String, line: UInt = #line) {
         let element = app.descendants(matching: .any)[identifier].firstMatch
         let pattern = "(?s)(.*[^0-9-])?\(NSRegularExpression.escapedPattern(for: text))([^0-9].*)?"
         let matches = NSPredicate(format: "label MATCHES %@", pattern)
         let wait = XCTNSPredicateExpectation(predicate: matches, object: element)
-        let result = XCTWaiter().wait(for: [wait], timeout: 5)
+        let result = XCTWaiter().wait(for: [wait], timeout: 20)
         XCTAssertEqual(result, .completed, "\(identifier) is \"\(element.label)\", not \(text)", line: line)
     }
 
