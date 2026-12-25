@@ -14,12 +14,6 @@ struct Board_Game_ScorekeeperApp: App {
             }
         }
         #endif
-        // The language switch: the chosen side is lit, the other one dimmed.
-        let segments = UISegmentedControl.appearance()
-        segments.selectedSegmentTintColor = .systemBlue
-        segments.setTitleTextAttributes([.foregroundColor: UIColor.white], for: .selected)
-        segments.setTitleTextAttributes([.foregroundColor: UIColor.secondaryLabel], for: .normal)
-
         _store = State(initialValue: GameStore())
     }
 

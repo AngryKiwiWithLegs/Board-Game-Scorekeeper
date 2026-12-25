@@ -13,19 +13,17 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                // A switch with two sides. It sits on the page itself; a row would add one more background.
-                Section("Language") {
-                    Picker("Language", selection: Binding { language.shown } set: { language = $0 }) {
+                // Settings of different kinds each get their own card.
+                Section {
+                    Picker("Language", selection: $language) {
+                        Text(verbatim: locale.text("System")).tag(AppLanguage.system)
                         Text(verbatim: "中文").tag(AppLanguage.chinese)
                         Text(verbatim: "English").tag(AppLanguage.english)
                     }
-                    .pickerStyle(.segmented)
+                    .pickerStyle(.menu)
                     .accessibilityIdentifier("language")
-                    .listRowInsets(EdgeInsets())
-                    .listRowBackground(Color.clear)
                 }
 
-                // Settings of different kinds each get their own card.
                 Section {
                     Picker("Appearance", selection: $appearance) {
                         Text(verbatim: locale.text("System")).tag(Appearance.system)

@@ -18,13 +18,6 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     var locale: Locale {
         self == .system ? .current : Locale(identifier: rawValue)
     }
-
-    /// The side of the language switch that is lit. Until someone picks a side, that is the
-    /// language the device already shows the app in.
-    var shown: AppLanguage {
-        guard self == .system else { return self }
-        return Bundle.main.preferredLocalizations.first?.hasPrefix("zh") == true ? .chinese : .english
-    }
 }
 
 enum Appearance: String, CaseIterable, Identifiable {
