@@ -24,9 +24,6 @@ struct GameScreen: View {
                     UIApplication.shared.isIdleTimerDisabled = stayOn
                 }
                 .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
-                .confirmationDialog(locale.text("Finish this game?"), isPresented: $askToFinish, titleVisibility: .visible) {
-                    Button(locale.text("Finish Game")) { finish(ending: nil) }
-                }
                 .sheet(isPresented: $enterLeftovers) {
                     WordEndingSheet(players: game.players) { finish(ending: $0) }
                 }
@@ -74,6 +71,10 @@ struct GameScreen: View {
             }
             .disabled(game.records.isEmpty)
             .accessibilityIdentifier("finish")
+            // Attached here so the bubble points at this button instead of covering the scores.
+            .confirmationDialog(locale.text("Finish this game?"), isPresented: $askToFinish, titleVisibility: .visible) {
+                Button(locale.text("Finish Game")) { finish(ending: nil) }
+            }
         }
     }
 
