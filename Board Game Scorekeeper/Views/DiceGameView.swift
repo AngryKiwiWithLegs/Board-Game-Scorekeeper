@@ -216,6 +216,7 @@ struct BoxSheet: View {
     let onSave: (DiceMark?) -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @State private var isExtra = false
 
     var body: some View {
@@ -254,7 +255,7 @@ struct BoxSheet: View {
                         .accessibilityIdentifier("emptyBox")
                 }
             }
-            .navigationTitle(Text(verbatim: "\(player.name) · \(String(localized: box.name))"))
+            .navigationTitle(Text(verbatim: "\(player.name) · \(locale.text(box.name))"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

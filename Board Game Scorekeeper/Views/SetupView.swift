@@ -11,6 +11,7 @@ struct SetupView: View {
     }
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @State private var gameName = ""
     @State private var lowestWins = false
     @State private var seats = [Seat(colorIndex: 0), Seat(colorIndex: 1)]
@@ -21,13 +22,14 @@ struct SetupView: View {
             Form {
                 if kind == .custom {
                     Section("Game") {
-                        TextField("Game name", text: $gameName)
+                        TextField(locale.text("Game name"), text: $gameName)
                             .accessibilityIdentifier("gameName")
                         Picker("Who wins", selection: $lowestWins) {
-                            Text("Highest score").tag(false)
-                            Text("Lowest score").tag(true)
+                            Text(verbatim: locale.text("Highest score")).tag(false)
+                            Text(verbatim: locale.text("Lowest score")).tag(true)
                         }
-                        .pickerStyle(.segmented)
+                        .pickerStyle(.menu)
+                        .accessibilityIdentifier("whoWins")
                     }
                 }
 
@@ -70,7 +72,7 @@ struct SetupView: View {
                     Text("Seat them in turn order. Touch and hold a player to move them.")
                 }
             }
-            .navigationTitle(Text(kind.name))
+            .navigationTitle(locale.text(kind.name))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -89,7 +91,7 @@ struct SetupView: View {
     }
 
     private func placeholder(for seat: Seat) -> String {
-        String(localized: "Player \(index(of: seat) + 1)")
+        locale.text("Player \(index(of: seat) + 1)")
     }
 
     private func addSeat() {
@@ -113,7 +115,7 @@ struct SetupView: View {
         let title = gameName.trimmingCharacters(in: .whitespacesAndNewlines)
         onStart(Game(
             kind: kind,
-            customName: title.isEmpty ? String(localized: "Custom Game") : title,
+            customName: title.isEmpty ? locale.text("Custom Game") : title,
             lowestWins: kind == .custom && lowestWins,
             players: players
         ))

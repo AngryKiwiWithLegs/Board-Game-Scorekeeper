@@ -6,6 +6,9 @@ struct GameScreen: View {
     @Binding var path: [UUID]
 
     @Environment(GameStore.self) private var store
+    @Environment(\.locale) private var locale
+    @AppStorage(Settings.keepAwake) private var keepAwake = true
+    @AppStorage(Settings.confetti) private var confetti = true
     @State private var askToFinish = false
     @State private var enterLeftovers = false
     @State private var celebrate = false
@@ -13,13 +16,14 @@ struct GameScreen: View {
     var body: some View {
         if let game = store.game(gameID) {
             content(game)
-                .navigationTitle(game.title)
+                .navigationTitle(game.title(in: locale))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { if !game.isFinished { toolbar(game) } }
                 .overlay { if celebrate { ConfettiView().allowsHitTesting(false) } }
-                .confirmationDialog("Finish this game?", isPresented: $askToFinish, titleVisibility: .visible) {
-                    Button("Finish Game") { finish(ending: nil) }
+                .onChange(of: keepAwake && !game.isFinished, initial: true) { _, stayOn in
+                    UIApplication.shared.isIdleTimerDisabled = stayOn
                 }
+                .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
                 .sheet(isPresented: $enterLeftovers) {
                     WordEndingSheet(players: game.players) { finish(ending: $0) }
                 }
@@ -67,6 +71,10 @@ struct GameScreen: View {
             }
             .disabled(game.records.isEmpty)
             .accessibilityIdentifier("finish")
+            // Attached here so the bubble points at this button instead of covering the scores.
+            .confirmationDialog(locale.text("Finish this game?"), isPresented: $askToFinish, titleVisibility: .visible) {
+                Button(locale.text("Finish Game")) { finish(ending: nil) }
+            }
         }
     }
 
@@ -76,7 +84,7 @@ struct GameScreen: View {
 
     private func finish(ending: WordTilesEnding?) {
         store.update(gameID) { $0.finish(wordEnding: ending) }
-        celebrate = true
+        celebrate = confetti
     }
 }
 

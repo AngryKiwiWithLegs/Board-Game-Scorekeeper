@@ -2,9 +2,11 @@ import SwiftUI
 
 struct HomeView: View {
     @Environment(GameStore.self) private var store
+    @Environment(\.locale) private var locale
     @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var path: [UUID] = []
     @State private var setup: GameKind?
+    @State private var showSettings = false
 
     /// One row of four where there is room, otherwise two by two.
     private var columns: [GridItem] {
@@ -35,10 +37,17 @@ struct HomeView: View {
                     Section("Finished") { rows(store.finished) }
                 }
             }
-            .navigationTitle("Scorekeeper")
+            .navigationTitle(locale.text("Scorekeeper"))
             .navigationDestination(for: UUID.self) { id in
                 GameScreen(gameID: id, path: $path)
             }
+            .toolbar {
+                Button { showSettings = true } label: {
+                    Label("Settings", systemImage: "gearshape")
+                }
+                .accessibilityIdentifier("settings")
+            }
+            .sheet(isPresented: $showSettings) { SettingsView() }
             .sheet(item: $setup) { kind in
                 SetupView(kind: kind) { game in
                     store.add(game)
@@ -46,10 +55,10 @@ struct HomeView: View {
                     path = [game.id]
                 }
             }
-            .alert("Couldn't save", isPresented: $store.saveFailed) {
-                Button("OK", role: .cancel) {}
+            .alert(locale.text("Couldn't save"), isPresented: $store.saveFailed) {
+                Button(locale.text("OK"), role: .cancel) {}
             } message: {
-                Text("The latest change is not stored yet. Free up some space on this device and make another change to try again.")
+                Text(verbatim: locale.text("The latest change is not stored yet. Free up some space on this device and make another change to try again."))
             }
         }
     }
@@ -58,7 +67,7 @@ struct HomeView: View {
         ForEach(games) { game in
             NavigationLink(value: game.id) { GameRow(game: game) }
                 .swipeActions {
-                    Button("Delete", role: .destructive) { store.delete(game.id) }
+                    Button(locale.text("Delete"), role: .destructive) { store.delete(game.id) }
                 }
         }
     }
@@ -92,6 +101,8 @@ private struct KindCard: View {
 private struct GameRow: View {
     let game: Game
 
+    @Environment(\.locale) private var locale
+
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: game.kind.symbol)
@@ -99,7 +110,7 @@ private struct GameRow: View {
                 .frame(width: 34, height: 34)
                 .background(game.kind.tint.gradient, in: .rect(cornerRadius: 8))
             VStack(alignment: .leading, spacing: 2) {
-                Text(game.title)
+                Text(game.title(in: locale))
                     .font(.headline)
                     .lineLimit(1)
                 Text(scores)

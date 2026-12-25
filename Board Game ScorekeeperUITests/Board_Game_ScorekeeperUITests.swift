@@ -95,7 +95,7 @@ final class Board_Game_ScorekeeperUITests: XCTestCase {
         let name = app.textFields["gameName"]
         name.tap()
         name.typeText("Mini Golf")
-        app.buttons["Lowest score"].tap()
+        choose("Lowest score", from: "whoWins")
         shot("custom-setup")
         fillPlayers(["Ann", "Bo", "Cy"])
         tap("mainButton")
@@ -122,6 +122,61 @@ final class Board_Game_ScorekeeperUITests: XCTestCase {
         shot("custom-result")
     }
 
+    @MainActor
+    func testSettingsSwitchLanguageAndAppearance() {
+        launch(language: "zh-Hans", dark: false)
+        setUp("numberTiles", players: ["Ann", "Bo"])
+        playRound(winner: "Ann", left: ["Bo": "9"])
+        goBack(from: "数字牌")
+
+        tap("settings")
+        sleep(1)
+        shot("settings-zh")
+        choose("English", from: "language")
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
+        choose("Dark", from: "appearance")
+        sleep(1)
+        shot("settings-en")
+        tap("rules")
+        XCTAssertTrue(app.navigationBars["Scoring Rules"].waitForExistence(timeout: 5))
+        shot("settings-rules")
+        goBack(from: "Scoring Rules")
+        tap("about")
+        expect("version", "1.2")
+        sleep(1)
+        shot("settings-about")
+        goBack(from: "About")
+        tap("done")
+
+        // The choice reaches every screen, dialogs included, and outlives a relaunch.
+        relaunch()
+        XCTAssertTrue(app.navigationBars["Scorekeeper"].waitForExistence(timeout: 5))
+        shot("settings-home")
+        app.cells.containing(.staticText, identifier: "Number Tiles").firstMatch.tap()
+        tap("finish")
+        XCTAssertTrue(app.buttons["Finish Game"].firstMatch.waitForExistence(timeout: 5))
+        shot("settings-dialog")
+        app.buttons["Finish Game"].firstMatch.tap()
+        expect("winner", "Ann wins!")
+        tap("home")
+
+        tap("settings")
+        choose("中文", from: "language")
+        XCTAssertTrue(app.navigationBars["设置"].waitForExistence(timeout: 5))
+        tap("rules")
+        sleep(1)
+        shot("settings-rules-zh")
+        goBack(from: "计分规则")
+        tap("about")
+        sleep(1)
+        shot("settings-about-zh")
+        goBack(from: "关于")
+        tap("deleteAll")
+        app.alerts.buttons["删除"].tap()
+        tap("done")
+        XCTAssertFalse(app.cells.containing(.staticText, identifier: "数字牌").staticTexts["Ann 9 · Bo -9"].exists)
+    }
+
     // MARK: Steps
 
     @MainActor
@@ -129,7 +184,7 @@ final class Board_Game_ScorekeeperUITests: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
         app.launchArguments = ["-resetGames", "-AppleLanguages", "(\(language))"]
-        if dark { app.launchArguments.append("-darkMode") }
+        if dark { app.launchArguments += ["-appearance", "dark"] }
         app.launch()
     }
 
@@ -167,6 +222,12 @@ final class Board_Game_ScorekeeperUITests: XCTestCase {
         tap("save")
     }
 
+    /// Names the bar, because on iPad the one behind an open sheet can be found too.
+    @MainActor
+    private func goBack(from title: String) {
+        app.navigationBars[title].buttons.firstMatch.tap()
+    }
+
     @MainActor
     private func roll(_ dice: [Int]) {
         for face in dice { tap("die-\(face)") }
@@ -195,6 +256,15 @@ final class Board_Game_ScorekeeperUITests: XCTestCase {
         button.tap()
     }
 
+    /// Opens a menu row and waits for the menu before picking from it.
+    @MainActor
+    private func choose(_ option: String, from menu: String) {
+        tap(menu)
+        let item = app.buttons[option].firstMatch
+        XCTAssertTrue(item.waitForExistence(timeout: 10), "\(option) in \(menu)")
+        item.tap()
+    }
+
     /// The element's label holds this exact word, such as "Ann, Next, 30" holding "30".
     /// The wait outlasts the confetti: labels can't be read reliably while it is falling.
     @MainActor
@@ -203,7 +273,8 @@ final class Board_Game_ScorekeeperUITests: XCTestCase {
         let pattern = "(?s)(.*[^0-9-])?\(NSRegularExpression.escapedPattern(for: text))([^0-9].*)?"
         let matches = NSPredicate(format: "label MATCHES %@", pattern)
         let wait = XCTNSPredicateExpectation(predicate: matches, object: element)
-        let result = XCTWaiter().wait(for: [wait], timeout: 20)
+        // Returns as soon as the text matches; a CI iPad needs long to answer while confetti is drawn.
+        let result = XCTWaiter().wait(for: [wait], timeout: 60)
         XCTAssertEqual(result, .completed, "\(identifier) is \"\(element.label)\", not \(text)", line: line)
     }
 

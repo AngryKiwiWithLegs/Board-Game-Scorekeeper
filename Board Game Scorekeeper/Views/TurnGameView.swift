@@ -11,6 +11,7 @@ struct TurnGameView: View {
         var record: Record?
     }
 
+    @Environment(\.locale) private var locale
     @State private var editing: Editing?
 
     var body: some View {
@@ -77,7 +78,7 @@ struct TurnGameView: View {
             }
             .buttonStyle(.plain)
             .swipeActions {
-                Button("Delete", role: .destructive) { change { $0.remove(record.id) } }
+                Button(locale.text("Delete"), role: .destructive) { change { $0.remove(record.id) } }
             }
         }
     }

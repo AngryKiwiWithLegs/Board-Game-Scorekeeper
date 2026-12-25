@@ -21,7 +21,8 @@ An iPhone and iPad app that keeps score at the table and knows the rules: it set
 - **Nothing is final.** Undo the last entry, change or delete any earlier one, or reopen a finished game. Totals are always recalculated from the entries.
 - **Ties are ties.** Players on the same score share the place.
 - **Play again** with the same people and rules in one tap.
-- **English and Simplified Chinese**, light and dark.
+- **English and Simplified Chinese**, light and dark: follow the device or choose in Settings.
+- **Settings** also hold the scoring rules, keeping the screen on during a game, confetti, deleting all games and the version number.
 
 Nothing leaves the device: no account, no network, no tracking.
 
@@ -37,6 +38,7 @@ Nothing leaves the device: no account, no network, no tracking.
 | --- | --- |
 | `Rules/` | Scoring rules and the game record. Foundation only, no interface. |
 | `GameStore.swift` | All games, written to `Application Support/games.json` after each change. |
+| `Settings.swift` | Language, appearance and the other choices, applied to the whole app. |
 | `Views/` | The screens. |
 | `Localizable.xcstrings` | Chinese texts. The English text is the key. |
 
@@ -46,6 +48,7 @@ Open `Board Game Scorekeeper.xcodeproj` in Xcode 16.2 or later (iOS 18.2+). Unit
 
 ## Changelog
 
+- **1.2** Settings: language, appearance, keep the screen on, confetti, delete all games; scoring rules and about pages.
 - **1.1** Rules-aware scoring for all games; number tiles settle each round separately; dice entry; saved games; edit, delete and undo; lowest score wins; shared places; play again; Chinese; dark mode; iPad layout; app icon.
 - **1.0** First version.
 

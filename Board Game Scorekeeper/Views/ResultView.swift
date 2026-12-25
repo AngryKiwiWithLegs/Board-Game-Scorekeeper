@@ -6,6 +6,8 @@ struct ResultView: View {
     let onReopen: () -> Void
     let onHome: () -> Void
 
+    @Environment(\.locale) private var locale
+
     var body: some View {
         let standings = game.standings
         let winners = standings.filter { $0.rank == 1 }.map(\.player)
@@ -68,7 +70,7 @@ struct ResultView: View {
     }
 
     private func headline(_ winners: [Player]) -> Text {
-        let names = winners.map(\.name).formatted(.list(type: .and))
+        let names = winners.map(\.name).formatted(.list(type: .and).locale(locale))
         return winners.count == 1 ? Text("\(names) wins!") : Text("\(names) share first place")
     }
 }
