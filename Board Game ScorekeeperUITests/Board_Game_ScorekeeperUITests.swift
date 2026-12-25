@@ -95,8 +95,7 @@ final class Board_Game_ScorekeeperUITests: XCTestCase {
         let name = app.textFields["gameName"]
         name.tap()
         name.typeText("Mini Golf")
-        tap("whoWins")
-        app.buttons["Lowest score"].tap()
+        choose("Lowest score", from: "whoWins")
         shot("custom-setup")
         fillPlayers(["Ann", "Bo", "Cy"])
         tap("mainButton")
@@ -133,11 +132,9 @@ final class Board_Game_ScorekeeperUITests: XCTestCase {
         tap("settings")
         sleep(1)
         shot("settings-zh")
-        tap("language")
-        app.buttons["English"].firstMatch.tap()
+        choose("English", from: "language")
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
-        tap("appearance")
-        app.buttons["Dark"].tap()
+        choose("Dark", from: "appearance")
         sleep(1)
         shot("settings-en")
         tap("rules")
@@ -164,8 +161,7 @@ final class Board_Game_ScorekeeperUITests: XCTestCase {
         tap("home")
 
         tap("settings")
-        tap("language")
-        app.buttons["中文"].firstMatch.tap()
+        choose("中文", from: "language")
         XCTAssertTrue(app.navigationBars["设置"].waitForExistence(timeout: 5))
         tap("rules")
         sleep(1)
@@ -258,6 +254,15 @@ final class Board_Game_ScorekeeperUITests: XCTestCase {
         let button = app.buttons[identifier].firstMatch
         XCTAssertTrue(button.waitForExistence(timeout: 5), identifier)
         button.tap()
+    }
+
+    /// Opens a menu row and waits for the menu before picking from it.
+    @MainActor
+    private func choose(_ option: String, from menu: String) {
+        tap(menu)
+        let item = app.buttons[option].firstMatch
+        XCTAssertTrue(item.waitForExistence(timeout: 10), "\(option) in \(menu)")
+        item.tap()
     }
 
     /// The element's label holds this exact word, such as "Ann, Next, 30" holding "30".
