@@ -2,10 +2,14 @@ import SwiftUI
 
 struct HomeView: View {
     @Environment(GameStore.self) private var store
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var path: [UUID] = []
     @State private var setup: GameKind?
 
-    private let columns = [GridItem(.adaptive(minimum: 150), spacing: 12)]
+    /// One row of four where there is room, otherwise two by two.
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: 12), count: sizeClass == .regular ? 4 : 2)
+    }
 
     var body: some View {
         @Bindable var store = store
