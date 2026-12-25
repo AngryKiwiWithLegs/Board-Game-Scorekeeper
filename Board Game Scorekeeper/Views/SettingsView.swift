@@ -13,6 +13,7 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                // The capsule sits on the page itself; inside a row it would stack one more background.
                 Section("Language") {
                     Picker("Language", selection: $language) {
                         Text("System").tag(AppLanguage.system)
@@ -21,20 +22,19 @@ struct SettingsView: View {
                     }
                     .pickerStyle(.segmented)
                     .accessibilityIdentifier("language")
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
                 }
 
-                Section("Appearance") {
+                Section {
                     Picker("Appearance", selection: $appearance) {
-                        Text("System").tag(Appearance.system)
-                        Text("Light").tag(Appearance.light)
-                        Text("Dark").tag(Appearance.dark)
+                        Text(verbatim: locale.text("System")).tag(Appearance.system)
+                        Text(verbatim: locale.text("Light")).tag(Appearance.light)
+                        Text(verbatim: locale.text("Dark")).tag(Appearance.dark)
                     }
-                    .pickerStyle(.segmented)
+                    .pickerStyle(.menu)
                     .accessibilityIdentifier("appearance")
-                }
-
-                Section("During a Game") {
-                    Toggle("Keep the screen on", isOn: $keepAwake)
+                    Toggle("Keep the screen on during games", isOn: $keepAwake)
                     Toggle("Confetti for the winner", isOn: $confetti)
                 }
 

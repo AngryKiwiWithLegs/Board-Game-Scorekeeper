@@ -95,6 +95,7 @@ final class Board_Game_ScorekeeperUITests: XCTestCase {
         let name = app.textFields["gameName"]
         name.tap()
         name.typeText("Mini Golf")
+        tap("whoWins")
         app.buttons["Lowest score"].tap()
         shot("custom-setup")
         fillPlayers(["Ann", "Bo", "Cy"])
@@ -134,6 +135,7 @@ final class Board_Game_ScorekeeperUITests: XCTestCase {
         shot("settings-zh")
         app.buttons["English"].tap()
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
+        tap("appearance")
         app.buttons["Dark"].tap()
         sleep(1)
         shot("settings-en")

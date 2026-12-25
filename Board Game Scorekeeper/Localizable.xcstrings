@@ -419,17 +419,6 @@
         }
       }
     },
-    "During a Game": {
-      "extractionState": "manual",
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "对局中"
-          }
-        }
-      }
-    },
     "Each round settled for you": {
       "extractionState": "manual",
       "localizations": {
@@ -672,13 +661,13 @@
         }
       }
     },
-    "Keep the screen on": {
+    "Keep the screen on during games": {
       "extractionState": "manual",
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "屏幕常亮"
+            "value": "对局时屏幕常亮"
           }
         }
       }

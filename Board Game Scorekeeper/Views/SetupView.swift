@@ -25,10 +25,11 @@ struct SetupView: View {
                         TextField(locale.text("Game name"), text: $gameName)
                             .accessibilityIdentifier("gameName")
                         Picker("Who wins", selection: $lowestWins) {
-                            Text("Highest score").tag(false)
-                            Text("Lowest score").tag(true)
+                            Text(verbatim: locale.text("Highest score")).tag(false)
+                            Text(verbatim: locale.text("Lowest score")).tag(true)
                         }
-                        .pickerStyle(.segmented)
+                        .pickerStyle(.menu)
+                        .accessibilityIdentifier("whoWins")
                     }
                 }
 
