@@ -264,7 +264,8 @@ final class Board_Game_ScorekeeperUITests: XCTestCase {
         let pattern = "(?s)(.*[^0-9-])?\(NSRegularExpression.escapedPattern(for: text))([^0-9].*)?"
         let matches = NSPredicate(format: "label MATCHES %@", pattern)
         let wait = XCTNSPredicateExpectation(predicate: matches, object: element)
-        let result = XCTWaiter().wait(for: [wait], timeout: 20)
+        // Returns as soon as the text matches; a CI iPad needs long to answer while confetti is drawn.
+        let result = XCTWaiter().wait(for: [wait], timeout: 60)
         XCTAssertEqual(result, .completed, "\(identifier) is \"\(element.label)\", not \(text)", line: line)
     }
 
