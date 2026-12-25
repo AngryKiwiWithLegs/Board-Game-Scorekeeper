@@ -127,7 +127,7 @@ final class Board_Game_ScorekeeperUITests: XCTestCase {
         launch(language: "zh-Hans", dark: false)
         setUp("numberTiles", players: ["Ann", "Bo"])
         playRound(winner: "Ann", left: ["Bo": "9"])
-        app.navigationBars.buttons.firstMatch.tap()
+        goBack(from: "数字牌")
 
         tap("settings")
         sleep(1)
@@ -140,12 +140,12 @@ final class Board_Game_ScorekeeperUITests: XCTestCase {
         tap("rules")
         XCTAssertTrue(app.navigationBars["Scoring Rules"].waitForExistence(timeout: 5))
         shot("settings-rules")
-        app.navigationBars.buttons.firstMatch.tap()
+        goBack(from: "Scoring Rules")
         tap("about")
         expect("version", "1.2")
         sleep(1)
         shot("settings-about")
-        app.navigationBars.buttons.firstMatch.tap()
+        goBack(from: "About")
         tap("done")
 
         // The choice reaches every screen, dialogs included, and outlives a relaunch.
@@ -166,11 +166,11 @@ final class Board_Game_ScorekeeperUITests: XCTestCase {
         tap("rules")
         sleep(1)
         shot("settings-rules-zh")
-        app.navigationBars.buttons.firstMatch.tap()
+        goBack(from: "计分规则")
         tap("about")
         sleep(1)
         shot("settings-about-zh")
-        app.navigationBars.buttons.firstMatch.tap()
+        goBack(from: "关于")
         tap("deleteAll")
         app.alerts.buttons["删除"].tap()
         tap("done")
@@ -220,6 +220,12 @@ final class Board_Game_ScorekeeperUITests: XCTestCase {
         for digit in String(points) { tap("key-\(digit)") }
         if allTiles { app.switches["allTiles"].switches.firstMatch.tap() }
         tap("save")
+    }
+
+    /// Names the bar, because on iPad the one behind an open sheet can be found too.
+    @MainActor
+    private func goBack(from title: String) {
+        app.navigationBars[title].buttons.firstMatch.tap()
     }
 
     @MainActor
