@@ -1,0 +1,11 @@
+name: Suggest a game or feature · 建议新游戏或功能
+description: A game whose rules the app should know, or something that would help at the table · 希望支持的游戏，或桌上用得到的功能
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like? · 你想要什么？
+      description: For a game, describe how it is scored in your own words. · 如果是游戏，请用自己的话写出它怎么计分。
+    validations:
+      required: true

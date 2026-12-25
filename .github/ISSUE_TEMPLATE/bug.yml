@@ -1,0 +1,29 @@
+name: Something is wrong · 有问题
+description: A wrong score, a crash or something that doesn't work · 分数不对、闪退或功能失灵
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? · 发生了什么？
+      description: For a wrong score, list the entries and the total you expected. · 分数不对的话，请写出每一笔记录和你认为正确的总分。
+    validations:
+      required: true
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game · 游戏
+      options:
+        - Word Tiles · 拼字
+        - Five Dice · 五骰
+        - Number Tiles · 数字牌
+        - Custom · 自定义
+        - Not about one game · 和具体游戏无关
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version and device · App 版本和设备
+      description: The version is in Settings, under About. · 版本号在「设置」的「关于」里。
+      placeholder: 1.2, iPhone 16, iOS 18.2
