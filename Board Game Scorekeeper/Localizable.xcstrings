@@ -67,6 +67,39 @@
         }
       }
     },
+    "63 points or more in ones to sixes adds 35.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一点到六点合计满 63 分，加 35 分。"
+          }
+        }
+      }
+    },
+    "A joker left in hand counts 30.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手里剩的百搭牌算 30。"
+          }
+        }
+      }
+    },
+    "About": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关于"
+          }
+        }
+      }
+    },
     "Add player": {
       "extractionState": "manual",
       "localizations": {
@@ -111,6 +144,28 @@
         }
       }
     },
+    "After scoring 50 for 5 of a kind, each further one adds 100. It can also count as a full house or straight once the box for its number is filled.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "五同记过 50 分后，每再掷出一次加 100 分。对应点数的格子已填时，还能当葫芦或顺子用。"
+          }
+        }
+      }
+    },
+    "All Games": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有游戏"
+          }
+        }
+      }
+    },
     "All tiles": {
       "extractionState": "manual",
       "localizations": {
@@ -133,6 +188,17 @@
         }
       }
     },
+    "An independent app, not affiliated with the makers of any board game.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "独立开发，与任何桌游厂商无关。"
+          }
+        }
+      }
+    },
     "Another 5 of a kind, +100": {
       "extractionState": "manual",
       "localizations": {
@@ -140,6 +206,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "又掷出五同，+100"
+          }
+        }
+      }
+    },
+    "Appearance": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外观"
+          }
+        }
+      }
+    },
+    "At the end, everyone loses the value of their leftover letters. Whoever used all their letters gains what the others lost.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "结束时，每人扣掉剩余字母的分值；用完字母的人得到其他人扣掉的分。"
           }
         }
       }
@@ -199,6 +287,17 @@
         }
       }
     },
+    "Confetti for the winner": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "赢了撒彩纸"
+          }
+        }
+      }
+    },
     "Continue": {
       "extractionState": "manual",
       "localizations": {
@@ -254,6 +353,17 @@
         }
       }
     },
+    "Dark": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "深色"
+          }
+        }
+      }
+    },
     "Delete": {
       "extractionState": "manual",
       "localizations": {
@@ -265,6 +375,28 @@
         }
       }
     },
+    "Delete All Games": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除所有对局"
+          }
+        }
+      }
+    },
+    "Delete all games?": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除所有对局？"
+          }
+        }
+      }
+    },
     "Delete digit": {
       "extractionState": "manual",
       "localizations": {
@@ -272,6 +404,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "删除一位"
+          }
+        }
+      }
+    },
+    "Done": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
+          }
+        }
+      }
+    },
+    "During a Game": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "对局中"
           }
         }
       }
@@ -430,6 +584,17 @@
         }
       }
     },
+    "Full house 25, small straight 30, large straight 40, 5 of a kind 50.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "葫芦 25 分，小顺 30 分，大顺 40 分，五同 50 分。"
+          }
+        }
+      }
+    },
     "Game": {
       "extractionState": "manual",
       "localizations": {
@@ -452,6 +617,28 @@
         }
       }
     },
+    "Games": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "对局记录"
+          }
+        }
+      }
+    },
+    "Games are stored only on this device.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "对局只存在这台设备上。"
+          }
+        }
+      }
+    },
     "Highest or lowest wins": {
       "extractionState": "manual",
       "localizations": {
@@ -470,6 +657,39 @@
           "stringUnit": {
             "state": "translated",
             "value": "高分赢"
+          }
+        }
+      }
+    },
+    "If the pool runs out, the lowest hand wins and only the difference to it counts.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "牌堆空了没人出完，剩牌最少的人赢，其他人只扣和他的差额。"
+          }
+        }
+      }
+    },
+    "Keep the screen on": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "屏幕常亮"
+          }
+        }
+      }
+    },
+    "Language": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语言"
           }
         }
       }
@@ -529,6 +749,28 @@
         }
       }
     },
+    "License": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "许可证"
+          }
+        }
+      }
+    },
+    "Light": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "浅色"
+          }
+        }
+      }
+    },
     "Lowest score": {
       "extractionState": "manual",
       "localizations": {
@@ -569,6 +811,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "轮到"
+          }
+        }
+      }
+    },
+    "No account, no network, no tracking. Your games never leave this device.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不用注册，不联网，不追踪。对局不会离开这台设备。"
           }
         }
       }
@@ -628,6 +881,17 @@
         }
       }
     },
+    "Ongoing and finished games are removed. This can't be undone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进行中和已结束的对局都会删除，无法恢复。"
+          }
+        }
+      }
+    },
     "Pass": {
       "extractionState": "manual",
       "localizations": {
@@ -683,6 +947,17 @@
         }
       }
     },
+    "Players with the same total share the place.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "总分相同就并列。"
+          }
+        }
+      }
+    },
     "Playing out of turn? Tap any player to add points for them.": {
       "extractionState": "manual",
       "localizations": {
@@ -705,6 +980,17 @@
         }
       }
     },
+    "Privacy": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐私"
+          }
+        }
+      }
+    },
     "Remove %lld": {
       "extractionState": "manual",
       "localizations": {
@@ -723,6 +1009,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "移除玩家"
+          }
+        }
+      }
+    },
+    "Report a Problem": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "反馈问题"
           }
         }
       }
@@ -793,6 +1090,17 @@
         }
       }
     },
+    "Scoring Rules": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "计分规则"
+          }
+        }
+      }
+    },
     "Seat them in turn order. Touch and hold a player to move them.": {
       "extractionState": "manual",
       "localizations": {
@@ -811,6 +1119,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "看结果"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置"
           }
         }
       }
@@ -837,6 +1156,17 @@
         }
       }
     },
+    "Source Code": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "源代码"
+          }
+        }
+      }
+    },
     "Start": {
       "extractionState": "manual",
       "localizations": {
@@ -844,6 +1174,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "开始"
+          }
+        }
+      }
+    },
+    "System": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跟随系统"
           }
         }
       }
@@ -866,6 +1207,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "点出你掷到的五颗骰子"
+          }
+        }
+      }
+    },
+    "The highest or lowest total wins, as chosen at the start.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "总分最高或最低者赢，开局时选定。"
           }
         }
       }
@@ -980,6 +1332,28 @@
         }
       }
     },
+    "Using all seven tiles in one turn adds 50 points.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一回合用完七张牌，加 50 分。"
+          }
+        }
+      }
+    },
+    "Version %@ (%@)": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本 %@（%@）"
+          }
+        }
+      }
+    },
     "Who went out?": {
       "extractionState": "manual",
       "localizations": {
@@ -998,6 +1372,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "谁赢"
+          }
+        }
+      }
+    },
+    "Whoever goes out gains the value of all tiles the others still hold. The others lose their own.": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出完的人得到其他人手里剩牌的总分，其他人各扣自己的剩牌。"
           }
         }
       }

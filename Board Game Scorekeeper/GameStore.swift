@@ -53,6 +53,11 @@ final class GameStore {
         save()
     }
 
+    func deleteAll() {
+        games = []
+        save()
+    }
+
     private func load() {
         guard let data = try? Data(contentsOf: url) else { return }
         do {

@@ -122,6 +122,57 @@ final class Board_Game_ScorekeeperUITests: XCTestCase {
         shot("custom-result")
     }
 
+    @MainActor
+    func testSettingsSwitchLanguageAndAppearance() {
+        launch(language: "zh-Hans", dark: false)
+        setUp("numberTiles", players: ["Ann", "Bo"])
+        playRound(winner: "Ann", left: ["Bo": "9"])
+        app.navigationBars.buttons.firstMatch.tap()
+
+        tap("settings")
+        shot("settings-zh")
+        app.buttons["English"].tap()
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
+        app.buttons["Dark"].tap()
+        sleep(1)
+        shot("settings-en")
+        tap("rules")
+        XCTAssertTrue(app.navigationBars["Scoring Rules"].waitForExistence(timeout: 5))
+        shot("settings-rules")
+        app.navigationBars.buttons.firstMatch.tap()
+        tap("about")
+        expect("version", "1.2")
+        shot("settings-about")
+        app.navigationBars.buttons.firstMatch.tap()
+        tap("done")
+
+        // The choice reaches every screen, dialogs included, and outlives a relaunch.
+        relaunch()
+        XCTAssertTrue(app.navigationBars["Scorekeeper"].waitForExistence(timeout: 5))
+        shot("settings-home")
+        app.cells.containing(.staticText, identifier: "Number Tiles").firstMatch.tap()
+        tap("finish")
+        XCTAssertTrue(app.buttons["Finish Game"].firstMatch.waitForExistence(timeout: 5))
+        shot("settings-dialog")
+        app.buttons["Finish Game"].firstMatch.tap()
+        expect("winner", "Ann wins!")
+        tap("home")
+
+        tap("settings")
+        app.buttons["中文"].tap()
+        XCTAssertTrue(app.navigationBars["设置"].waitForExistence(timeout: 5))
+        tap("rules")
+        shot("settings-rules-zh")
+        app.navigationBars.buttons.firstMatch.tap()
+        tap("about")
+        shot("settings-about-zh")
+        app.navigationBars.buttons.firstMatch.tap()
+        tap("deleteAll")
+        app.alerts.buttons["删除"].tap()
+        tap("done")
+        XCTAssertFalse(app.cells.containing(.staticText, identifier: "数字牌").staticTexts["Ann 9 · Bo -9"].exists)
+    }
+
     // MARK: Steps
 
     @MainActor
@@ -129,7 +180,7 @@ final class Board_Game_ScorekeeperUITests: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
         app.launchArguments = ["-resetGames", "-AppleLanguages", "(\(language))"]
-        if dark { app.launchArguments.append("-darkMode") }
+        if dark { app.launchArguments += ["-appearance", "dark"] }
         app.launch()
     }
 

@@ -231,6 +231,8 @@ struct StoreTests {
         #expect(reopened.ongoing.count == 3)
         reopened.delete(word.id)
         #expect(GameStore(url: url).games.count == 3)
+        reopened.deleteAll()
+        #expect(GameStore(url: url).games.isEmpty)
     }
 
     @Test func unreadableFileIsKeptAside() throws {

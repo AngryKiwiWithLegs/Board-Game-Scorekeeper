@@ -5,6 +5,7 @@ struct HomeView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var path: [UUID] = []
     @State private var setup: GameKind?
+    @State private var showSettings = false
 
     /// One row of four where there is room, otherwise two by two.
     private var columns: [GridItem] {
@@ -39,6 +40,13 @@ struct HomeView: View {
             .navigationDestination(for: UUID.self) { id in
                 GameScreen(gameID: id, path: $path)
             }
+            .toolbar {
+                Button { showSettings = true } label: {
+                    Label("Settings", systemImage: "gearshape")
+                }
+                .accessibilityIdentifier("settings")
+            }
+            .sheet(isPresented: $showSettings) { SettingsView() }
             .sheet(item: $setup) { kind in
                 SetupView(kind: kind) { game in
                     store.add(game)
@@ -92,6 +100,8 @@ private struct KindCard: View {
 private struct GameRow: View {
     let game: Game
 
+    @Environment(\.locale) private var locale
+
     var body: some View {
         HStack(spacing: 12) {
             Image(systemName: game.kind.symbol)
@@ -99,7 +109,7 @@ private struct GameRow: View {
                 .frame(width: 34, height: 34)
                 .background(game.kind.tint.gradient, in: .rect(cornerRadius: 8))
             VStack(alignment: .leading, spacing: 2) {
-                Text(game.title)
+                Text(game.title(in: locale))
                     .font(.headline)
                     .lineLimit(1)
                 Text(scores)

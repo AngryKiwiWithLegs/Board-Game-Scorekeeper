@@ -11,6 +11,7 @@ struct SetupView: View {
     }
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @State private var gameName = ""
     @State private var lowestWins = false
     @State private var seats = [Seat(colorIndex: 0), Seat(colorIndex: 1)]
@@ -89,7 +90,7 @@ struct SetupView: View {
     }
 
     private func placeholder(for seat: Seat) -> String {
-        String(localized: "Player \(index(of: seat) + 1)")
+        LocalizedStringResource("Player \(index(of: seat) + 1)").string(in: locale)
     }
 
     private func addSeat() {
@@ -113,7 +114,7 @@ struct SetupView: View {
         let title = gameName.trimmingCharacters(in: .whitespacesAndNewlines)
         onStart(Game(
             kind: kind,
-            customName: title.isEmpty ? String(localized: "Custom Game") : title,
+            customName: title.isEmpty ? LocalizedStringResource("Custom Game").string(in: locale) : title,
             lowestWins: kind == .custom && lowestWins,
             players: players
         ))

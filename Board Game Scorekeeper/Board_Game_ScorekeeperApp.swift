@@ -9,6 +9,9 @@ struct Board_Game_ScorekeeperApp: App {
         // UI tests start from an empty shelf.
         if ProcessInfo.processInfo.arguments.contains("-resetGames") {
             try? FileManager.default.removeItem(at: GameStore.defaultURL)
+            for key in [Settings.language, Settings.appearance, Settings.keepAwake, Settings.confetti] {
+                UserDefaults.standard.removeObject(forKey: key)
+            }
         }
         #endif
         _store = State(initialValue: GameStore())
@@ -16,17 +19,8 @@ struct Board_Game_ScorekeeperApp: App {
 
     var body: some Scene {
         WindowGroup {
-            HomeView()
+            RootView()
                 .environment(store)
-                .preferredColorScheme(forcedColorScheme)
         }
-    }
-
-    /// UI tests ask for dark mode; otherwise the app follows the device.
-    private var forcedColorScheme: ColorScheme? {
-        #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-darkMode") { return .dark }
-        #endif
-        return nil
     }
 }
