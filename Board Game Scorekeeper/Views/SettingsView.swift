@@ -13,10 +13,9 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                // The capsule sits on the page itself; inside a row it would stack one more background.
+                // A switch with two sides. It sits on the page itself; a row would add one more background.
                 Section("Language") {
-                    Picker("Language", selection: $language) {
-                        Text("System").tag(AppLanguage.system)
+                    Picker("Language", selection: Binding { language.shown } set: { language = $0 }) {
                         Text(verbatim: "中文").tag(AppLanguage.chinese)
                         Text(verbatim: "English").tag(AppLanguage.english)
                     }
@@ -26,6 +25,7 @@ struct SettingsView: View {
                     .listRowBackground(Color.clear)
                 }
 
+                // Settings of different kinds each get their own card.
                 Section {
                     Picker("Appearance", selection: $appearance) {
                         Text(verbatim: locale.text("System")).tag(Appearance.system)
@@ -34,7 +34,13 @@ struct SettingsView: View {
                     }
                     .pickerStyle(.menu)
                     .accessibilityIdentifier("appearance")
+                }
+
+                Section {
                     Toggle("Keep the screen on during games", isOn: $keepAwake)
+                }
+
+                Section {
                     Toggle("Confetti for the winner", isOn: $confetti)
                 }
 
@@ -51,12 +57,16 @@ struct SettingsView: View {
                 Section {
                     NavigationLink("Scoring Rules") { RulesView() }
                         .accessibilityIdentifier("rules")
+                }
+
+                Section {
                     NavigationLink { AboutView() } label: {
                         LabeledContent("About") { Text(verbatim: AppInfo.version) }
                     }
                     .accessibilityIdentifier("about")
                 }
             }
+            .listSectionSpacing(.compact)
             .navigationTitle(locale.text("Settings"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

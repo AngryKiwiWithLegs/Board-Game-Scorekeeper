@@ -21,7 +21,7 @@ An iPhone and iPad app that keeps score at the table and knows the rules: it set
 - **Nothing is final.** Undo the last entry, change or delete any earlier one, or reopen a finished game. Totals are always recalculated from the entries.
 - **Ties are ties.** Players on the same score share the place.
 - **Play again** with the same people and rules in one tap.
-- **English and Simplified Chinese**, light and dark: follow the device or choose in Settings.
+- **English and Simplified Chinese**, light and dark: start like the device, change either in Settings.
 - **Settings** also hold the scoring rules, keeping the screen on during a game, confetti, deleting all games and the version number.
 
 Nothing leaves the device: no account, no network, no tracking.
