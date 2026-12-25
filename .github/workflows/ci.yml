@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: write # TEMP
+
+jobs:
+  test:
+    name: Test (${{ matrix.device }})
+    runs-on: macos-15
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iPhone, iPad]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build, unit tests and UI tests
+        run: |
+          set -o pipefail
+          DEST_ID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          version = lambda key: [int(n) for n in key.split("iOS-")[1].split("-")]
+          runtimes = sorted((k for k in devices if "iOS-" in k and devices[k]), key=version, reverse=True)
+          print(next(d["udid"] for k in runtimes for d in devices[k] if d["name"].startswith(sys.argv[1])))' "${{ matrix.device }}")
+          xcrun simctl list devices | grep "$DEST_ID"
+          xcodebuild test \
+            -project "Board Game Scorekeeper.xcodeproj" \
+            -scheme "Board Game Scorekeeper" \
+            -destination "id=$DEST_ID" \
+            -parallel-testing-enabled NO \
+            -resultBundlePath result.xcresult \
+            CODE_SIGNING_ALLOWED=NO | tee build.log
+      # TEMP-START
+      - name: Hand over screenshots
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          grep -E "error:|: error|Test Case.*(passed|failed)|Test run|✘|warning: .*swift" build.log | sort -u | head -60 > summary.txt || true
+          xcrun xcresulttool export attachments --path result.xcresult --output-path shots || true
+          cp summary.txt shots/ || (mkdir -p shots && cp summary.txt shots/)
+          tar czf shots.tgz shots
+          python3 -c 'import base64,json;json.dump({"content":base64.b64encode(open("shots.tgz","rb").read()).decode(),"encoding":"base64"},open("b.json","w"))'
+          echo "::notice title=shots::$(gh api repos/${{ github.repository }}/git/blobs --input b.json --jq .sha)"
+      # TEMP-END
